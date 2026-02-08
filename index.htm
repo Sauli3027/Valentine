@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Cutesh ❤️</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.page{
+  background:#fff;
+  padding:25px;
+  border-radius:20px;
+  max-width:420px;
+  width:92%;
+  box-shadow:0 12px 30px rgba(0,0,0,.15);
+  text-align:center;
+}
+h1,h2{color:#e63946}
+img{
+  width:100%;
+  border-radius:15px;
+  margin:10px 0;
+}
+button{
+  padding:10px 18px;
+  border:none;
+  border-radius:12px;
+  background:#e63946;
+  color:#fff;
+  font-size:1rem;
+  cursor:pointer;
+}
+.secondary{background:#888}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:15px;
+}
+.day{
+  padding:12px;
+  border-radius:12px;
+  background:#ffe5e9;
+  cursor:pointer;
+  font-size:.9rem;
+}
+.locked{
+  background:#eee;
+  color:#aaa;
+}
+.heart{font-size:2rem;animation:pulse 1.5s infinite}
+@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.2)}100%{transform:scale(1)}}
+
+.poem{
+  text-align:left;
+  line-height:1.6;
+  font-size:0.95rem;
+}
+</style>
+</head>
+
+<body>
+<div id="app"></div>
+
+<script>
+const PASSWORD = "8850";
+const today = new Date().toISOString().split("T")[0];
+const year = new Date().getFullYear();
+
+const days = [
+ {name:"Propose Day",date:`${year}-02-08`,img:"IMG-20250821-WA0010.jpg",msg:"I never needed permission to ask you to be my Valentine. You were, you are, and you will always be my Valentine. Only Mine. There will never be anyone else. With you, I want to celebrate not just Valentine week, but every single day, because you make me feel safe, understood, and truly loved."},
+ {name:"Chocolate Day",date:`${year}-02-09`,img:"IMG-20250903-WA0023.jpg",msg:"Just like chocolate, you melt my worries, sweeten my heart, and make every moment softer and warmer."},
+ {name:"Teddy Day",date:`${year}-02-10`,img:"20250908_183713.jpg",msg:"If I could, I’d shrink myself and live in your arms forever, being your comfort, your warmth, your home."},
+ {name:"Promise Day",date:`${year}-02-11`,img:"20250914_184253.jpg",msg:"I promise to always choose you — in chaos, in calm, in fights, in silence, in love, always you."},
+ {name:"Hug Day",date:`${year}-02-12`,img:"20250919_154023.jpg",msg:"Every hug of yours heals me, calms me, and reminds me why my heart chose you."},
+ {name:"Kiss Day",date:`${year}-02-13`,img:"Snapchat-906973709.jpg",msg:"Every kiss holds my heart, my soul, and all the love I have for you."},
+ {name:"Valentine's Day",date:`${year}-02-14`,img:"IMG-20250821-WA0010.jpg",msg:"You are my today, my tomorrow, my always. Will you be my Valentine, forever and beyond? 💍❤️"}
+];
+
+const poem = `I may never be able to tell you this…
+
+But you are never a choice.
+You are the decision I make without fear,
+Not because loving you is easy,
+But because leaving you will never feel right.
+
+Some people come as options, temporary, uncertain, replaceable
+But then you…
+You came as an answer to questions I don’t even know how to ask.
+
+And once you find that kind of love,
+You don’t look for better
+You just choose deeper
+
+In a world full of maybes,
+You are my certainty.
+In a life full of chaos,
+You are my calm.
+
+Every version of my future
+has your smile in it.
+Every dream I dare to dream
+Has your hand holding mine. 
+
+You are my always in a sea of sometimes,
+My forever in a world of temporary.
+
+And if this feels personal,
+It’s because it is.
+
+
+It’s you, Cuteshhh ❤️🐧✨
+Always you.`;
+
+function landing(){
+ document.getElementById("app").innerHTML = `
+ <div class="page">
+ <h1>For My Cutesh ❤️🐧✨</h1>
+ <div class="heart">💖</div>
+ <p>I never needed permission, courage, or a special day to choose you.</p>
+ <p><b>You were, you are, and you will always be my Valentine. Only MINE.</b></p>
+ <p>I never celebrated these days before, but with you everything changed. With you, I want to celebrate not just Valentine week, but every single day, because you make me feel safe, loved, and completely myself.</p>
+
+ <button onclick="tease()">Tap Here Princess 😏👑</button>
+ </div>`;
+}
+
+function tease(){
+ document.getElementById("app").innerHTML = `
+ <div class="page">
+ <h2>Oh really? 😌</h2>
+ <p>Did you really think I would not do anything to make my Princess feel precious? 👑💖</p>
+ <p>Bold of you. Very bold 😏</p>
+<button onclick="home()">Alright… here’s a small surprise for you, my love ❤️🐧✨</button>
+ </div>`;
+}
+
+function home(){
+ let html=`<div class='page'><h2>Our Valentine Week ❤️</h2><div class='grid'>`;
+ days.forEach((d,i)=>{
+   if(today>=d.date){
+     html+=`<div class='day' onclick='openDay(${i})'>${d.name}</div>`;
+   } else {
+     html+=`<div class='day locked' onclick='unlock(${i})'>${d.name} 🔒</div>`;
+   }
+ });
+ html+=`</div><br>
+ <button onclick='showPoem()'>A Poem For You 💖</button><br><br>
+ <button class='secondary' onclick='landing()'>⬅ Back</button></div>`;
+ document.getElementById("app").innerHTML = html;
+}
+
+function openDay(i){
+ const d=days[i];
+ let extra="";
+ if(d.name==="Valentine's Day"){
+   extra=`<br><h3>Will You Be My Valentine, My Forever? 💍❤️</h3>
+   <button onclick='yes()'>YES 😍</button>
+   <button class='secondary' onclick='no()'>NO 🙈</button>`;
+ }
+ document.getElementById("app").innerHTML = `
+ <div class="page">
+ <h2>${d.name}</h2>
+ <img src="${d.img}">
+ <p>${d.msg}</p>
+ ${extra}
+ <br><br><button class="secondary" onclick="home()">⬅ Back</button>
+ </div>`;
+}
+
+function unlock(i){
+ const p=prompt("Enter secret password 💖");
+ if(p===PASSWORD) openDay(i);
+ else alert("Wrong password 😝 Try again!");
+}
+
+function showPoem(){
+ document.getElementById("app").innerHTML = `
+ <div class="page">
+ <h2>For You, Always ❤️</h2>
+ <div class="poem">${poem.replace(/\n\n/g,"<br><br>").replace(/\n/g,"<br>")}</div>
+ <br><button class="secondary" onclick="home()">⬅ Back</button>
+ </div>`;
+}
+
+function yes(){ 
+ alert("I Love You The Most, My Cuteshh, My Vedabaal, Majhi Ranisaheb, Majha Gondass Baal ❤️🐧✨"); 
+}
+function no(){ alert("Wrong choice 😝 Try again!"); }
+
+landing();
+</script>
+</body>
+</html>
